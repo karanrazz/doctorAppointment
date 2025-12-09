@@ -1,0 +1,97 @@
+:root{
+  --bg:#0b1020;
+  --fg:#e7ebff;
+  --muted:#a7b0d9;
+  --primary:#7c8cff;
+  --primary-2:#8df3ff;
+  --danger:#ff6b6b;
+  --card:rgba(255,255,255,.07);
+  --glass:backdrop-filter: blur(10px);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin:0; color:var(--fg); background: radial-gradient(1200px 600px at 10% -10%, #1a2050, transparent),
+                                   radial-gradient(1200px 600px at 110% 10%, #10304d, transparent),
+                                   var(--bg);
+  overflow-x:hidden;
+}
+
+.header{ padding:40px 20px 10px; text-align:center; }
+.title{ margin:0; font-size:clamp(28px,4vw,44px); letter-spacing:.5px; }
+.subtitle{ margin:8px 0 0; color:var(--muted) }
+
+.container{ width:min(1100px,92vw); margin:20px auto 60px; display:grid; gap:22px; grid-template-columns: 1fr; }
+@media (min-width:900px){ .container{ grid-template-columns: 1fr 1fr; } }
+
+.card{
+  background: var(--card);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  animation: pop .45s ease both;
+}
+@keyframes pop{ from{ transform:translateY(10px); opacity:0 } to{ transform:none; opacity:1 } }
+.fade-in{ animation: fade .7s .1s both }
+.fade-in.delay{ animation-delay:.25s }
+@keyframes fade{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+
+.card-title{ margin:0 0 14px; font-size:20px }
+.grid{ display:grid; grid-template-columns: 1fr 1fr; gap:14px }
+.grid label{ display:flex; flex-direction:column; gap:6px; color:var(--muted); font-size:14px }
+.grid input{
+  padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18);
+  background: rgba(10,14,30,.65); color:var(--fg); outline:none;
+  transition: box-shadow .25s, transform .05s;
+}
+.grid input:focus{ box-shadow:0 0 0 3px rgba(124,140,255,.35); transform: translateY(-1px) }
+@media (max-width:640px){ .grid{ grid-template-columns:1fr } }
+
+.btn{
+  appearance: none; border:none; cursor:pointer; padding:12px 16px; border-radius:14px;
+  color:#0d1026; font-weight:600; letter-spacing:.3px; transition: transform .08s ease, box-shadow .3s;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow: 0 10px 25px rgba(124,140,255,.35);
+}
+.btn:hover{ transform: translateY(-1px) }
+.btn:active{ transform: translateY(1px) }
+.btn .btn-inner{ display:inline-block; transform: translateY(0); transition: transform .2s }
+.btn:hover .btn-inner{ transform: translateY(-2px) }
+
+.btn.ghost{
+  background: transparent; color:var(--fg); border:1px solid rgba(255,255,255,.25);
+  box-shadow:none;
+}
+.btn.danger{ background: linear-gradient(135deg, var(--danger), #ff9f9f) }
+
+.message{ margin-top:10px; color:var(--muted) }
+
+.list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px }
+.item{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15);
+  border-radius:14px; padding:12px 14px; animation: slide .35s ease both;
+}
+@keyframes slide{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+.item .name{ margin:0 0 4px; font-size:16px }
+.item .meta{ margin:0; color:var(--muted); font-size:13px }
+.actions{ display:flex; gap:8px }
+.btn.sm{ padding:8px 12px; border-radius:10px; font-size:13px }
+
+.modal::backdrop{ background: rgba(0,0,0,.55) }
+.modal .modal-card{
+  width:min(480px, 92vw); border-radius:16px; padding:18px; background:#0f1630;
+  border:1px solid rgba(255,255,255,.18); color:var(--fg)
+}
+.modal .modal-card label{ display:flex; flex-direction:column; gap:6px; margin:8px 0; color:var(--muted) }
+.modal .modal-card input{ padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:#0b1330; color:var(--fg) }
+.modal-actions{ margin-top:12px; display:flex; justify-content:flex-end; gap:10px }
+
+.bg-orb{ position:fixed; width:500px; height:500px; border-radius:50%; filter: blur(80px); opacity:.35; z-index:-1 }
+.orb1{ left:-120px; top:-120px; background: #6b8bff }
+.orb2{ right:-140px; bottom:-140px; background: #40e0ff }
+
+.footer{ text-align:center; padding:26px; color:var(--muted) }

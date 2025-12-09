@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctor Appointments</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <header class="header">
+    <h1 class="title">Doctor Appointment</h1>
+    <p class="subtitle">Book • Manage • Update</p>
+  </header>
+
+  <main class="container">
+    <section class="card fade-in">
+      <h2 class="card-title">Book Appointment</h2>
+      <form id="appointmentForm" class="form">
+        <div class="grid">
+          <label>
+            <span>Patient Name</span>
+            <input id="name" type="text" placeholder="John Doe" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input id="email" type="email" placeholder="john@example.com" required />
+          </label>
+          <label>
+            <span>Phone</span>
+            <input id="phone" type="tel" placeholder="+91 98xxxxxxx" required />
+          </label>
+          <label>
+            <span>Date</span>
+            <input id="date" type="date" required />
+          </label>
+          <label>
+            <span>Time</span>
+            <input id="time" type="time" required />
+          </label>
+        </div>
+        <button class="btn" type="submit">
+          <span class="btn-inner">Book Appointment</span>
+        </button>
+      </form>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section class="card fade-in delay">
+      <div class="list-header">
+        <h2 class="card-title">Appointments</h2>
+        <button id="refresh" class="btn ghost">Refresh</button>
+      </div>
+
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <template id="item-template">
+    <li class="item">
+      <div class="info">
+        <h3 class="name"></h3>
+        <p class="meta"></p>
+      </div>
+      <div class="actions">
+        <button class="btn sm ghost edit">Edit</button>
+        <button class="btn sm danger delete">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <!-- Simple edit modal -->
+  <dialog id="editModal" class="modal">
+    <form method="dialog" class="modal-card" id="editForm">
+      <h3>Edit Appointment</h3>
+      <input type="hidden" id="edit-id" />
+      <label><span>Name</span><input id="edit-name" required /></label>
+      <label><span>Email</span><input id="edit-email" type="email" required /></label>
+      <label><span>Phone</span><input id="edit-phone" required /></label>
+      <label><span>Date</span><input id="edit-date" type="date" required /></label>
+      <label><span>Time</span><input id="edit-time" type="time" required /></label>
+      <div class="modal-actions">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button class="btn" id="saveEdit" value="default">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">Built with Vanilla JS + Node http + MySQL</footer>
+  <script src="script.js"></script>
+</body>
+</html>
